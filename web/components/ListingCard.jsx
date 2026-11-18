@@ -4,7 +4,7 @@ import { useLang } from "../context/LanguageContext";
 import { getAmenityLabels, getTourismSpecs, isTourismListing, tourismText } from "../lib/tourism";
 import { getListingDetailHref } from "../lib/listingRoutes";
 import { getCommercialStatus, isExampleListing } from "../lib/listingBadges";
-import { getListingPrimaryImage } from "../lib/listingImages";
+import { getListingImages } from "../lib/listingImages";
 import SafeListingImage from "./SafeListingImage";
 
 function formatPrice(value, currency, t) {
@@ -20,7 +20,12 @@ export default function ListingCard(props) {
   const isFavorite = Boolean(props?.isFavorite);
   const onToggleFavorite = props?.onToggleFavorite;
 
-  const image = getListingPrimaryImage(item);
+  const images = getListingImages(item);
+  const mainImageIndex = Number(item.main_image_index || 0);
+  const imageCandidates = [
+    images[mainImageIndex],
+    ...images.filter((_, index) => index !== mainImageIndex),
+  ].filter(Boolean);
   const title = item.title || item.name || item.titulo || t("card_no_title", "Publicación");
   const location =
     item.location ||
@@ -41,7 +46,7 @@ export default function ListingCard(props) {
 
   return (
     <div style={styles.card}>
-      <SafeListingImage src={image} alt={title} style={styles.imageContainer}>
+      <SafeListingImage src={imageCandidates} alt={title} style={styles.imageContainer}>
         {typeof onToggleFavorite === "function" ? (
           <button
             type="button"

@@ -2,6 +2,16 @@ import { useEffect, useState } from "react";
 
 const FALLBACK_IMAGE = "/placeholder-property.jpg";
 
+function normalizeSources(src) {
+  const values = Array.isArray(src) ? src : [src];
+  const unique = values
+    .map((value) => String(value || "").trim())
+    .filter(Boolean)
+    .filter((value, index, list) => list.indexOf(value) === index);
+
+  return unique.length ? unique : [FALLBACK_IMAGE];
+}
+
 function cssImageUrl(src) {
   return `url("${String(src || FALLBACK_IMAGE).replace(/"/g, '\\"')}")`;
 }
@@ -14,11 +24,22 @@ export default function SafeListingImage({
   className = "",
   children = null,
 }) {
-  const [currentSrc, setCurrentSrc] = useState(src || FALLBACK_IMAGE);
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const sources = normalizeSources(src);
+  const sourcesKey = sources.join("\n");
+  const currentSrc = sources[sourceIndex] || FALLBACK_IMAGE;
+  const showingFallback = currentSrc === FALLBACK_IMAGE;
 
   useEffect(() => {
-    setCurrentSrc(src || FALLBACK_IMAGE);
-  }, [src]);
+    setSourceIndex(0);
+  }, [sourcesKey]);
+
+  function showNextSource() {
+    setSourceIndex((index) => {
+      if (index + 1 < sources.length) return index + 1;
+      return sources[index] === FALLBACK_IMAGE ? index : sources.length;
+    });
+  }
 
   return (
     <div className={className} style={{ ...styles.frame, ...style }}>
@@ -34,8 +55,9 @@ export default function SafeListingImage({
         src={currentSrc}
         alt={alt}
         style={{ ...styles.image, ...imageStyle }}
-        onError={() => setCurrentSrc(FALLBACK_IMAGE)}
+        onError={showNextSource}
       />
+      {showingFallback ? <span style={styles.noImageLabel}>Sin foto disponible</span> : null}
       {children}
     </div>
   );
@@ -80,5 +102,17 @@ const styles = {
     objectFit: "contain",
     objectPosition: "center center",
     display: "block",
+  },
+  noImageLabel: {
+    position: "absolute",
+    inset: 0,
+    zIndex: 2,
+    display: "grid",
+    placeItems: "center",
+    color: "#64748b",
+    fontSize: 14,
+    fontWeight: 800,
+    textAlign: "center",
+    pointerEvents: "none",
   },
 };
