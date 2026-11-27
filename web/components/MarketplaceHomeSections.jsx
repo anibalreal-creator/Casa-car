@@ -110,7 +110,7 @@ export default function MarketplaceHomeSections({ items = EMPTY_ITEMS }) {
     <div>
       <Section
         kicker={t('featured_kicker', 'HOY')}
-        title={t('featured_title', 'Anuncios con mas potencial visual para la portada')}
+        title={t('home_featured_listings', 'Anuncios destacados')}
         items={top}
         loading={loadingRemote && !top.length}
       />

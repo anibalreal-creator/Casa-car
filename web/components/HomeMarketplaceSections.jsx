@@ -9,7 +9,7 @@ export default function HomeMarketplaceSections({ items = [] }) {
 
   return (
     <>
-      <Section eyebrow="DESTACADOS DE HOY" title="Anuncios con más potencial visual para la portada" items={featured.length ? featured : live} />
+      <Section eyebrow="DESTACADOS DE HOY" title="Anuncios destacados" items={featured.length ? featured : live} />
       <Section eyebrow="NUEVOS PUBLICADOS" title="El marketplace se ve vivo cuando la home muestra actividad real" items={live} />
       <section style={styles.tourismWrap}>
         <div>
