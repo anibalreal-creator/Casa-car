@@ -7,6 +7,7 @@ import FooterBlueBar from '../components/FooterBlueBar';
 import MarketplaceHomeSections from '../components/MarketplaceHomeSections';
 import HomeQuickSearches from '../components/HomeQuickSearches';
 import AdsSlot from '../components/AdsSlot';
+import AdSlot from '../components/AdSlot';
 import PremiumListingsStrip from '../components/PremiumListingsStrip';
 import CategoryShowcase from '../components/CategoryShowcase';
 import SearchRequestForm from '../components/SearchRequestForm';
@@ -109,12 +110,14 @@ export default function Home({ activeListingsCount = 0 }) {
           </div>
         </section>
 
+        <AdSlot slot="home_top" page="home" title="Publicidad de empresas" hideWhenEmpty />
         <AdsSlot slot="home_top" title={t('ads_title_top', 'Publicidad premium para empresas')} subtitle={t('ads_subtitle_top', 'Banners destacados para inmobiliarias, concesionarias, turismo y servicios.')} />
         <PremiumListingsStrip />
         <SearchRequestForm compact />
         <CategoryShowcase />
         <MarketplaceHomeSections />
         <HomeQuickSearches />
+        <AdSlot slot="home_middle" page="home" title="Publicidad de empresas" hideWhenEmpty />
         <AdsSlot slot="home_middle" title={t('ads_title_middle', 'Espacios publicitarios automáticos')} subtitle={t('ads_subtitle_middle', 'Panel de empresas + cobro + visibilidad en slots reutilizables.')} />
       </div>
       <FooterBlueBar />

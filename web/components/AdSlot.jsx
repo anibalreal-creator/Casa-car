@@ -96,7 +96,7 @@ async function trackAdEvent(ad, eventType, slot, page, oncePerSession = false) {
   }
 }
 
-export default function AdSlot({ slot = 'home_middle', page = '', title = 'Publicidad', compact = false }) {
+export default function AdSlot({ slot = 'home_middle', page = '', title = 'Publicidad', compact = false, hideWhenEmpty = false }) {
   const { t } = useLang();
   const [ads, setAds] = useState([]);
   const [index, setIndex] = useState(0);
@@ -169,6 +169,7 @@ export default function AdSlot({ slot = 'home_middle', page = '', title = 'Publi
     : cardHeights[slot] || 140;
 
   if (!ad) {
+    if (hideWhenEmpty) return null;
     return (
       <section ref={rootRef} className={`adslot ${compact ? 'compact' : ''} ${isSidebar ? 'sidebar' : ''} ${isWide ? 'wide' : ''}`} style={{ ...styles.wrap, ...slotStyles[slot], ...(compact ? styles.compact : null) }}>
         <div style={styles.headRow}>
