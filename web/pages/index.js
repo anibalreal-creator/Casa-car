@@ -15,7 +15,6 @@ import { useLang } from '../context/LanguageContext';
 import SeoHead from '../components/SeoHead';
 import SeoJsonLd from '../components/SeoJsonLd';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '../lib/seo';
-import { supabaseBrowser } from '../lib/supabaseBrowser';
 import { getSupabaseServer } from '../lib/supabaseServer';
 
 function HeroPromoCard({ activeListingsCount }) {
@@ -63,17 +62,6 @@ export default function Home({ activeListingsCount = 0 }) {
     if (listingType) query.type = listingType;
     const searchParams = new URLSearchParams(query).toString();
     const destination = `/buscar${searchParams ? `?${searchParams}` : ''}`;
-    const { data } = await supabaseBrowser.auth.getSession();
-
-    if (!data?.session) {
-      fetch('/api/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event_name: 'search_registration_gate', entity_type: 'search', meta: { source: 'home' } }),
-      }).catch(() => {});
-      router.push({ pathname: '/login', query: { next: destination, mode: 'registro' } });
-      return;
-    }
 
     fetch('/api/track', {
       method: 'POST',

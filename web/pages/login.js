@@ -88,7 +88,7 @@ export default function LoginPage() {
 
     try {
       if (modo === "registro") {
-        validateRepeatedPassword();
+        if (password.length < 6) throw new Error("La contraseña debe tener al menos 6 caracteres.");
         await signUpWithEmail(supabase, {
           email,
           password
@@ -199,6 +199,8 @@ export default function LoginPage() {
           {modo !== "recuperar" ? (
             <input
               type="password"
+              autoComplete={modo === "registro" || modo === "reset" ? "new-password" : "current-password"}
+              minLength={modo === "registro" || modo === "reset" ? 6 : undefined}
               placeholder={modo === "reset" ? "Nueva contraseña" : t("login_password_placeholder", "Contraseña")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -207,7 +209,7 @@ export default function LoginPage() {
             />
           ) : null}
 
-          {modo === "registro" || modo === "reset" ? (
+          {modo === "reset" ? (
             <input
               type="password"
               placeholder="Repetir contraseña"

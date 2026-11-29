@@ -301,6 +301,12 @@ export default function Buscar({ initialQuery = {} }) {
     setSaveSearchMessage('');
     setSavingSearch(true);
     try {
+      const { data, error } = await supabaseBrowser.auth.getSession();
+      if (error) throw error;
+      if (!data?.session) {
+        router.push({ pathname: '/login', query: { next: router.asPath, mode: 'registro' } });
+        return;
+      }
       const response = await secureFetch('/api/secure/saved-searches', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -328,18 +334,6 @@ export default function Buscar({ initialQuery = {} }) {
       if (String(v || '').trim()) query[k] = k === 'category' ? normalizeCategory(v) : v;
     });
     const nextQuery = { ...query, page: 1 };
-    const destination = `/buscar?${new URLSearchParams(nextQuery).toString()}`;
-    const { data } = await supabaseBrowser.auth.getSession();
-
-    if (!data?.session) {
-      fetch('/api/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event_name: 'search_registration_gate', entity_type: 'search', meta: { source: 'results' } }),
-      }).catch(() => {});
-      router.push({ pathname: '/login', query: { next: destination, mode: 'registro' } });
-      return;
-    }
 
     fetch('/api/track', {
       method: 'POST',

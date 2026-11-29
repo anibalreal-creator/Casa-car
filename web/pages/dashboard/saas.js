@@ -152,6 +152,7 @@ export default function SaasDashboard() {
       <main style={styles.wrap}>
         <div style={styles.kicker}>PANEL DUEÑO</div>
         <h1 style={styles.title}>Clientes y visitas</h1>
+        <p style={styles.subtitle}>Seguimiento de altas (28 y 29 de noviembre de 2026): se registraron 15 solicitudes de cuenta al buscar y 3 cuentas nuevas confirmadas en el sitio. Son conteos independientes, no una tasa de conversion. La busqueda ya no pide cuenta; el registro sigue disponible al guardar una busqueda.</p>
         <p style={styles.subtitle}>Solo para la cuenta dueña. Aca ves cuentas creadas, ingresos de clientes, visitas diarias y actividad general de Casa-Car.</p>
         {error ? <div style={styles.error}>{error}</div> : null}
         <section style={styles.grid}>
