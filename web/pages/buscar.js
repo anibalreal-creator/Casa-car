@@ -350,7 +350,12 @@ export default function Buscar({ initialQuery = {} }) {
     router.replace('/buscar');
   }
 
-  const titleText = filters.category ? `${sortedFiltered.length} ${categoryLabel(filters.category)}` : `${total || sortedFiltered.length} ${t('search_results_found', 'anuncios encontrados')}`;
+  const serverFilters = new Set(['sort', 'category', 'q', 'country', 'state', 'city', 'type']);
+  const hasPageOnlyFilters = Object.entries(filters).some(([key, value]) => Boolean(value) && !serverFilters.has(key));
+  const countText = loading ? '…' : hasPageOnlyFilters
+    ? String(sortedFiltered.length)
+    : `${sortedFiltered.length} ${t('of', 'de')} ${total}`;
+  const titleText = filters.category ? `${countText} ${categoryLabel(filters.category)}` : `${countText} ${t('search_results_found', 'anuncios encontrados')}`;
   const breadcrumbs = [
     { label: t('nav_home', 'Inicio'), href: '/' },
     { label: t('nav_search', 'Buscar'), href: '/buscar' },
