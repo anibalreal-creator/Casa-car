@@ -1,4 +1,5 @@
 import { useLang } from '../context/LanguageContext';
+import PropertyEstimate from './PropertyEstimate';
 
 const CONSTRUCTION_STATUS = ['', 'En construcción', 'En pozo', 'Terminado'];
 const ADVERTISER_TYPES = ['', 'Dueño directo', 'Inmobiliaria'];
@@ -51,6 +52,7 @@ export default function PropertyFields({ formData, setFormData }) {
         <label><input type="checkbox" checked={!!formData.pet_friendly} onChange={(e) => update('pet_friendly', e.target.checked)} /> {t('amenity_pet', 'Apto mascotas')}</label>
         <label><input type="checkbox" checked={!!formData.professional_use} onChange={(e) => update('professional_use', e.target.checked)} /> {t('amenity_professional', 'Apto profesional')}</label>
       </div>
+      <PropertyEstimate formData={formData} />
     </div>
   );
 }
