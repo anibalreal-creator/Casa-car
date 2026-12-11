@@ -3,7 +3,7 @@ const positive = value => Number.isFinite(Number(value)) && Number(value) > 0;
 const nearby = (reference, target, tolerance) => positive(reference) && Math.abs(Number(reference) / Number(target) - 1) <= tolerance;
 
 export function estimateProperty(sales, target, now = Date.now(), published = false) {
-  const land = normalize(target.subtype) === 'terreno';
+  const land = ['terreno', 'cochera'].includes(normalize(target.subtype));
   const areaKey = land ? 'total_surface' : 'surface';
   const area = Number(target[areaKey]);
   if (!positive(area)) return null;

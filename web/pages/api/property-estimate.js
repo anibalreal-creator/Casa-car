@@ -8,10 +8,10 @@ export default async function handler(req, res) {
   }
   const target = req.body || {};
   const required = ['country', 'state', 'city', 'zone', 'subtype', 'currency'];
-  const land = target.subtype === 'Terreno';
+  const land = ['Terreno', 'Cochera'].includes(target.subtype);
   const validNumber = value => ['string', 'number'].includes(typeof value) && String(value).trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0;
   if (!required.every(key => typeof target[key] === 'string' && target[key].trim() && target[key].length <= 100) ||
-      !['Casa', 'Departamento', 'Terreno'].includes(target.subtype) || !['USD', 'ARS'].includes(target.currency) ||
+      !['Casa', 'Departamento', 'Terreno', 'Cochera'].includes(target.subtype) || !['USD', 'ARS'].includes(target.currency) ||
       !validNumber(target[land ? 'total_surface' : 'surface']) || Number(target[land ? 'total_surface' : 'surface']) <= 0 ||
       (!land && !['A refaccionar', 'Bueno', 'Muy bueno', 'Excelente'].includes(target.condition)) ||
       !['total_surface', 'rooms', 'bathrooms', 'antiquity'].every(key => target[key] == null || target[key] === '' || validNumber(target[key]))) {
@@ -33,7 +33,7 @@ export default async function handler(req, res) {
         .order('created_at', { ascending: false }).limit(500);
       if (error) throw error;
       published = estimateProperty(data.map(row => ({ ...row, source: 'Casa-Car', closedAt: row.created_at,
-        propertyKey: row.address, total_surface: row.specs_json?.total_surface,
+        propertyKey: row.address, total_surface: row.specs_json?.total_surface || (target.subtype === 'Cochera' ? row.surface : undefined),
         antiquity: row.specs_json?.antiquity, condition: row.specs_json?.condition,
       })), target, now, true);
     } catch {

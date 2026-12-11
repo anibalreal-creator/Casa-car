@@ -4,10 +4,10 @@ export default function PropertyEstimate({ formData }) {
   const [condition, setCondition] = useState('');
   const [result, setResult] = useState(null);
   const { country, state, city, zone, subtype, currency, surface, total_surface, rooms, bathrooms, antiquity, listing_type } = formData;
-  const land = subtype === 'Terreno';
+  const land = subtype === 'Terreno' || subtype === 'Cochera';
   const key = JSON.stringify({ country, state, city, zone, subtype, currency, surface, total_surface, rooms, bathrooms, antiquity, condition });
   const current = result?.key === key ? result : null;
-  if (listing_type !== 'venta' || !['Casa', 'Departamento', 'Terreno'].includes(subtype)) return null;
+  if (listing_type !== 'venta' || !['Casa', 'Departamento', 'Terreno', 'Cochera'].includes(subtype)) return null;
 
   async function calculate() {
     if (![country, state, city, zone].every(value => value?.trim()) || !(Number(land ? total_surface : surface) > 0) || (!land && !condition)) {
@@ -37,7 +37,7 @@ export default function PropertyEstimate({ formData }) {
     <div aria-live="polite">
       {current?.loading ? 'Buscando comparables…' : current?.error || (current?.estimate ? <>
         <strong>{money(current.estimate.low)} a {money(current.estimate.high)}</strong>
-        <div>{money(current.estimate.perSquareMeter)} por m² {land ? 'de terreno' : 'cubierto'}</div>
+        <div>{money(current.estimate.perSquareMeter)} por m² {subtype === 'Cochera' ? 'total' : land ? 'de terreno' : 'cubierto'}</div>
         <div>{current.estimate.count} ventas verificadas · {current.publishedCount} avisos utilizados</div>
         <small>Estimación orientativa. No reemplaza una tasación profesional.</small>
       </> : current ? 'No hay suficientes ventas verificadas y comparables para estimar un rango confiable.' : null)}
