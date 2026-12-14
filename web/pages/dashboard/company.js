@@ -6,6 +6,7 @@ import { secureFetch } from '../../lib/secureClient';
 import { getAdPlan } from '../../data/adPlans';
 import { isOwnerEmail, ownerMembership } from '../../lib/owner';
 import { useLang } from '../../context/LanguageContext';
+import BusinessPropertyMatches from '../../components/BusinessPropertyMatches';
 
 function slotLocationHref(slotKey) {
   return `/publicidad/slots?slot=${encodeURIComponent(slotKey || 'home_middle')}`;
@@ -125,6 +126,7 @@ export default function CompanyDashboardPage() {
       <main style={styles.wrap}>
         <div style={styles.kicker}>{t('dashboard_company_kicker', 'EMPRESAS')}</div>
         <h1 style={styles.title}>{t('dashboard_company_title', 'Dashboard empresa')}</h1>
+        {user && <BusinessPropertyMatches key={user.id} />}
         <p style={styles.subtitle}>{t('dashboard_company_subtitle', 'Control rapido para campanas, banners, cobros y slots publicitarios.')}</p>
 
         {!user ? <div style={styles.notice}>{t('signin_notice_campaigns', 'Inicia sesion para ver tus campanas publicitarias.')}</div> : null}
