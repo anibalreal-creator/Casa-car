@@ -32,7 +32,7 @@ export default function BusinessPropertyMatches() {
             return (
               <article key={match.id + ':' + match.listingId} style={{ borderBottom: '1px solid #d1d5db', paddingBlock: 12, overflowWrap: 'anywhere' }}>
                 <strong><a href={path}>{match.listingTitle}</a></strong>
-                <p>{[match.name, match.source, match.date].filter(Boolean).join(' · ')}</p>
+                <p>{[match.name, match.date].filter(Boolean).join(' · ')}</p>
                 <p>{match.zones.join(', ')} · Hasta {match.currency} {Number(match.maxPrice).toLocaleString('es-AR')}</p>
                 {match.details && <p>{match.details} <strong>· Por verificar</strong></p>}
                 {match.phone ? <a href={'https://wa.me/' + match.phone + '?text=' + message} target="_blank" rel="noopener noreferrer">Ofrecer por WhatsApp · +{match.phone}</a> :

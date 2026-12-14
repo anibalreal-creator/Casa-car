@@ -21,7 +21,7 @@ export function matchBusinessProperties(requests, listings, now = Date.now()) {
           (request.minPrice && Number(listing.price) < Number(request.minPrice) * 0.9)) continue;
       result.push({
         id: request.id, listingId: listing.id, listingTitle: listing.title,
-        name: request.name, source: request.source, date: request.date, details: request.details,
+        name: request.name, date: request.date, details: request.details,
         currency: request.currency, maxPrice: request.maxPrice, zones: request.zones,
         phone: /^[1-9]\d{9,14}$/.test(phone) ? phone : '', email,
       });
