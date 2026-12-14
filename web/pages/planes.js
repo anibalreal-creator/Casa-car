@@ -85,6 +85,7 @@ function PlansInner() {
                 <li>{info.premiumSlots} {t('premium_spots', 'destacados premium')}</li>
                 <li>{info.analytics ? t('analytics_metrics', 'Analytics y métricas') : t('no_advanced_analytics', 'Sin analytics avanzadas')}</li>
                 <li>{plan === 'BUSINESS' ? t('company_panel_campaigns', 'Panel empresa + campañas') : t('standard_operation', 'Operación estándar')}</li>
+                {plan === 'BUSINESS' && <li>{t('business_property_matches', 'Coincidencias con pedidos de búsqueda y contacto por WhatsApp o email')}</li>}
               </ul>
               <button onClick={() => choosePlan(plan)} disabled={saving === plan} style={styles.button}>
                 {saving === plan ? t('saving', 'Guardando...') : current?.plan === plan ? t('active_plan', 'Plan activo') : t('choose_plan', 'Elegir plan')}
