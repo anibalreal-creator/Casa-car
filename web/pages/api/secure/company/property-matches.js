@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   try {
     const db = getSupabaseServer();
     const state = await getListingLimitState(db, user);
-    if (!state.membershipActive || state.planKey !== 'BUSINESS') return res.status(403).end();
+    if (!state.ownerMode && (!state.membershipActive || state.planKey !== 'BUSINESS')) return res.status(403).end();
     const feed = await db.storage.from('business-property-requests').download('active.json');
     if (feed.error) throw feed.error;
     const requests = JSON.parse(await feed.data.text());

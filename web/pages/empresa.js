@@ -191,5 +191,5 @@ const styles = {
   buttonAlt:{background:'#0f172a',color:'#fff',border:'none',borderRadius:12,padding:'14px 16px',fontWeight:900,cursor:'pointer'},
   tableWrap:{overflowX:'auto'},
   table:{width:'100%',borderCollapse:'collapse'},
-  ownerBox:{background:'#ecfeff',border:'1px solid #67e8f9',color:'#155e75',padding:'12px 14px',borderRadius:12,marginBottom:16,fontWeight:700},
+  ownerBox:{background:'#fef2f2',border:'1px solid #fecaca',color:'#991b1b',padding:'12px 14px',borderRadius:8,marginBottom:16,fontWeight:700},
 };

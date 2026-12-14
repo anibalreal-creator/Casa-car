@@ -77,7 +77,7 @@ function PlansInner() {
         {ownerMode ? <div style={styles.ownerBox}><strong>{t('owner_free_mode', 'Modo dueño gratis')}:</strong> {t('owner_free_copy', 'el plan oculto OWNER_FREE te habilita destacados, campañas y métricas sin cobro y solo lo ve tu cuenta.')}</div> : null}
         <section style={styles.grid}>
           {Object.entries(plans).filter(([plan]) => ownerMode || plan !== 'OWNER_FREE').map(([plan, info]) => (
-            <article key={plan} style={{ ...styles.card, borderColor: current?.plan === plan ? '#1d4ed8' : '#e5e7eb' }}>
+            <article key={plan} style={{ ...styles.card, ...(plan === 'OWNER_FREE' ? { background: '#fef2f2', color: '#991b1b', borderColor: '#f87171' } : { borderColor: current?.plan === plan ? '#1d4ed8' : '#e5e7eb' }) }}>
               <div style={styles.plan}>{plan}</div>
               <div style={styles.price}>USD {info.price}<span style={styles.month}>/mes</span></div>
               <ul style={styles.list}>
@@ -118,5 +118,5 @@ const styles = {
   month:{fontSize:15,color:'#6b7280',fontWeight:700},
   list:{paddingLeft:18,color:'#374151',lineHeight:1.8,minHeight:120},
   button:{width:'100%',padding:'14px 16px',borderRadius:12,border:'none',background:'#0f172a',color:'#fff',fontWeight:900,cursor:'pointer'},
-  ownerBox:{background:'#ecfeff',border:'1px solid #67e8f9',color:'#155e75',padding:'12px 14px',borderRadius:14,marginBottom:18,fontWeight:700},
+  ownerBox:{background:'#fef2f2',border:'1px solid #fecaca',color:'#991b1b',padding:'12px 14px',borderRadius:8,marginBottom:18,fontWeight:700},
 };

@@ -236,7 +236,7 @@ export default function SaasDashboard() {
 const styles = {
   page:{background:'#f5f7fb',minHeight:'100vh',fontFamily:'Arial, sans-serif'},
   wrap:{maxWidth:1280,margin:'0 auto',padding:'28px 16px 48px'},
-  kicker:{display:'inline-block',padding:'6px 10px',borderRadius:999,background:'#ede9fe',color:'#6d28d9',fontWeight:800,fontSize:12,letterSpacing:'.08em'},
+  kicker:{display:'inline-block',padding:'6px 10px',borderRadius:4,background:'#fee2e2',color:'#991b1b',fontWeight:800,fontSize:12,letterSpacing:0},
   title:{fontSize:'clamp(32px, 6vw, 46px)',margin:'12px 0 8px 0',lineHeight:1.05},
   subtitle:{margin:'0 0 20px 0',fontSize:18,color:'#64748b',maxWidth:880},
   error:{background:'#fef2f2',border:'1px solid #fecaca',color:'#991b1b',padding:16,borderRadius:16,marginBottom:18,fontWeight:700},

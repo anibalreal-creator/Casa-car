@@ -722,7 +722,7 @@ const styles = {
   premiumBox:{display:'grid',gap:10,padding:18,border:'1px solid #e5e7eb',borderRadius:18,background:'#f8fafc'},
   statusBox:{display:'grid',gap:10,padding:16,border:'1px solid #dbeafe',borderRadius:16,background:'#eff6ff'},
   helperText:{fontSize:13,color:'#475569',lineHeight:1.45},
-  ownerHint:{color:'#1d4ed8',fontWeight:800},
+  ownerHint:{color:'#991b1b',background:'#fef2f2',border:'1px solid #fecaca',padding:10,borderRadius:8,fontWeight:800},
   check:{display:'flex',alignItems:'center',gap:8,fontWeight:800,minWidth:0,overflowWrap:'break-word'},
   submit:{background:'linear-gradient(135deg,#0f172a,#1d4ed8)',color:'#fff',border:'none',borderRadius:14,padding:'14px 18px',fontWeight:900,cursor:'pointer'},
   modalOverlay:{position:'fixed',inset:0,background:'rgba(15,23,42,.42)',zIndex:9999,display:'grid',placeItems:'center',padding:20},

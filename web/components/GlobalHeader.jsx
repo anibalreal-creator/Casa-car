@@ -10,7 +10,7 @@ function buildNav(t, isOwner = false) {
     { href: '/', label: t('nav_home', 'Inicio') },
     { href: '/buscar', label: t('nav_search', 'Buscar') },
     { href: '/pedido', label: t('nav_request', 'Pedido personalizado') },
-    ...(isOwner ? [{ href: '/dashboard/saas', label: 'Clientes' }] : []),
+    ...(isOwner ? [{ href: '/dashboard/saas', label: 'Clientes · Solo dueño', ownerOnly: true }] : []),
     { href: '/mis-anuncios', label: t('nav_my_ads', 'Mis anuncios') },
     { href: '/favoritos', label: t('nav_favorites', 'Favoritos') },
     { href: '/publicidad', label: t('nav_ads', 'Publicidad') },
@@ -33,7 +33,7 @@ export default function GlobalHeader() {
     { href: '/', label: t('nav_home', 'Inicio'), mark: 'I' },
     { href: '/buscar', label: t('nav_search', 'Buscar'), mark: 'B' },
     { href: publishHref, label: t('footer_publish', 'Publicar'), mark: '+' },
-    isOwner ? { href: '/dashboard/saas', label: 'Clientes', mark: 'C' } : { href: '/pedido', label: t('nav_request_short', 'Pedido'), mark: 'P' },
+    isOwner ? { href: '/dashboard/saas', label: 'Clientes', mark: 'C', ownerOnly: true } : { href: '/pedido', label: t('nav_request_short', 'Pedido'), mark: 'P' },
     { href: user ? '/mis-anuncios' : '/login', label: user ? t('nav_my_ads', 'Mis anuncios') : t('nav_login', 'Ingresar'), mark: user ? 'M' : 'E' },
   ], [t, user, publishHref, isOwner]);
 
@@ -114,7 +114,7 @@ export default function GlobalHeader() {
           <div style={styles.desktopBottomRow}>
             <nav style={styles.desktopNav}>
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} style={styles.link}>{item.label}</Link>
+                <Link key={item.href} href={item.href} style={{ ...styles.link, ...(item.ownerOnly ? ownerAccent : {}) }}>{item.label}</Link>
               ))}
             </nav>
           </div>
@@ -147,7 +147,7 @@ export default function GlobalHeader() {
           <div className={`mobilePanel ${menuOpen ? 'open' : ''}`} style={{ ...styles.mobilePanel, ...(menuOpen ? styles.mobilePanelOpen : null) }}>
             <nav style={styles.mobileNav}>
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} style={styles.mobileLink} onClick={() => setMenuOpen(false)}>
+                <Link key={item.href} href={item.href} style={{ ...styles.mobileLink, ...(item.ownerOnly ? ownerAccent : {}) }} onClick={() => setMenuOpen(false)}>
                   {item.label}
                 </Link>
               ))}
@@ -202,7 +202,7 @@ export default function GlobalHeader() {
       <nav className="mobileBottomNav" style={styles.mobileBottomNav} aria-label={t('mobile_bottom_nav', 'Navegacion mobile')}>
         {mobileBottomItems.map((item) => (
           <Link key={item.href} href={item.href} style={styles.mobileBottomLink}>
-            <span style={styles.mobileBottomMark}>{item.mark}</span>
+            <span style={{ ...styles.mobileBottomMark, ...(item.ownerOnly ? ownerAccent : {}) }}>{item.mark}</span>
             <span style={styles.mobileBottomText}>{item.label}</span>
           </Link>
         ))}
@@ -210,6 +210,8 @@ export default function GlobalHeader() {
     </header>
   );
 }
+
+const ownerAccent = { color: '#991b1b', backgroundColor: '#fee2e2', fontWeight: 800 };
 
 const styles = {
   header: {
