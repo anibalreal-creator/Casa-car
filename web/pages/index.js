@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import GlobalHeader from '../components/GlobalHeader';
 import SearchMarketplaceHero from '../components/SearchMarketplaceHero';
@@ -25,7 +26,7 @@ function HeroPromoCard({ activeListingsCount }) {
   return (
     <aside style={styles.heroPromoUltra}>
       <div style={styles.heroKicker}>CASA-CAR</div>
-      <h1 style={styles.heroTitleUltra}>{t('home_left_title', 'Encontrá lo que buscás')}</h1>
+      <h1 style={styles.heroTitleUltra}>Casa-Car: {t('home_left_title', 'Encontrá lo que buscás')}</h1>
       <p style={styles.heroSubtitleUltra}>{t('home_left_subtitle', 'Propiedades, autos y oportunidades reales en un solo lugar.')}</p>
 
       <div style={styles.heroBadges}>
@@ -41,7 +42,7 @@ function HeroPromoCard({ activeListingsCount }) {
   );
 }
 
-export default function Home({ activeListingsCount = 0 }) {
+export default function Home({ activeListingsCount = 0, googleSiteVerification = null }) {
   const router = useRouter();
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('');
@@ -74,12 +75,12 @@ export default function Home({ activeListingsCount = 0 }) {
   return (
     <div style={styles.page}>
       <SeoHead
-        title="Casa-Car | Marketplace de propiedades y vehiculos"
-        description="Busca y publica propiedades, autos, nautica, turismo, maquinaria, servicios y carros de golf en Casa-Car."
+        title="Casa-Car (Casa Car) | Propiedades, autos y servicios"
+        description="Casa-Car (Casa Car): encontrá y publicá propiedades, autos, náutica, turismo, maquinaria y servicios en un solo marketplace."
         image="/casa-car-logo.png"
         url="/"
       />
-      <SeoJsonLd data={buildOrganizationJsonLd()} />
+      {googleSiteVerification && <Head><meta name="google-site-verification" content={googleSiteVerification} /></Head>}
       <SeoJsonLd data={buildWebSiteJsonLd()} />
       <GlobalHeader />
       <div className="cc-home-wrap" style={styles.wrap}>
@@ -127,6 +128,7 @@ export default function Home({ activeListingsCount = 0 }) {
 }
 
 export async function getServerSideProps() {
+  const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION || null;
   try {
     const supabase = getSupabaseServer();
     const { count, error } = await supabase
@@ -139,6 +141,7 @@ export async function getServerSideProps() {
     return {
       props: {
         activeListingsCount: Number(count || 0),
+        googleSiteVerification,
       },
     };
   } catch (error) {
@@ -146,6 +149,7 @@ export async function getServerSideProps() {
     return {
       props: {
         activeListingsCount: 0,
+        googleSiteVerification,
       },
     };
   }

@@ -172,6 +172,7 @@ export function buildOrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Casa-Car',
+    alternateName: 'Casa Car',
     url: absoluteUrl('/'),
     logo: absoluteUrl('/casa-car-logo.png'),
     sameAs: [],
@@ -183,6 +184,7 @@ export function buildWebSiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Casa-Car',
+    alternateName: 'Casa Car',
     url: absoluteUrl('/'),
     potentialAction: {
       '@type': 'SearchAction',
