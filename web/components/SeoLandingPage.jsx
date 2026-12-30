@@ -91,6 +91,12 @@ export function CategorySeoLanding({ landing, items }) {
             ))}
           </div>
         ) : null}
+        {landing.slug === 'autos' && (
+          <div style={styles.actions}>
+            <Link href="/pedido-auto" style={styles.primary}>¿Buscás un auto? Dejá tu pedido</Link>
+            <Link href="/publicar" style={styles.secondary}>Publicar auto</Link>
+          </div>
+        )}
         <section style={styles.grid}>
           {items.length ? items.map((item) => <ListingCard key={item.id} item={item} />) : (
             <div style={styles.empty}>Esta landing ya esta lista para indexar. Cuando haya publicaciones reales de esta categoria, apareceran aca.</div>
@@ -124,7 +130,7 @@ export function TopicSeoLanding({ landing, items }) {
         <div style={styles.actions}>
           <Link href={`/buscar?category=${encodeURIComponent(landing.category)}&q=${encodeURIComponent(landing.keyword)}`} style={styles.primary}>Ver resultados completos</Link>
           <Link href="/publicar" style={styles.secondary}>Publicar anuncio</Link>
-            {landing.slug === 'autos' && <Link href="/pedido-auto" style={styles.secondary}>¿Buscás un auto? Dejá tu pedido</Link>}
+            {(landing.categorySlug === 'autos' || landing.slug === 'autos') && <Link href="/pedido-auto" style={styles.secondary}>¿Buscás un auto? Dejá tu pedido</Link>}
         </div>
         <section style={styles.grid}>
           {items.length ? items.map((item) => <ListingCard key={item.id} item={item} />) : (
