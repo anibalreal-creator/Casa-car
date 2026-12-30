@@ -85,6 +85,9 @@ export default function SearchRequestForm({ compact = false }) {
           </label>
         </div>
 
+        {form.category === 'Autos' && <aside style={{ ...styles.notice, ...styles.success }}>
+          Para obtener coincidencias por marca, modelo, año y kilometraje, <a href="/pedido-auto" style={styles.noticeLink}>usá el nuevo pedido de auto</a>.
+        </aside>}
         <div style={styles.grid}>
           <label style={styles.field}>
             <span style={styles.label}>Moneda</span>

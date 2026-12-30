@@ -22,6 +22,10 @@ export default function PedidoPage() {
             Si no encontrás exactamente lo que buscás, dejá los datos y te ayudamos a revisar opciones.
           </p>
         </div>
+        <div style={{ background: '#fff', padding: 18, border: '1px solid #dbeafe', borderRadius: 16, marginBottom: 18 }}>
+          <strong>¿Buscás un auto?</strong> {' '}
+          <Link href="/pedido-auto" style={styles.back}>Cargar pedido de auto con marca, modelo y presupuesto →</Link>
+        </div>
         <SearchRequestForm />
       </main>
       <FooterBlueBar />

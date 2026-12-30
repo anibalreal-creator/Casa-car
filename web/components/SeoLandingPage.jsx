@@ -124,6 +124,7 @@ export function TopicSeoLanding({ landing, items }) {
         <div style={styles.actions}>
           <Link href={`/buscar?category=${encodeURIComponent(landing.category)}&q=${encodeURIComponent(landing.keyword)}`} style={styles.primary}>Ver resultados completos</Link>
           <Link href="/publicar" style={styles.secondary}>Publicar anuncio</Link>
+            {landing.slug === 'autos' && <Link href="/pedido-auto" style={styles.secondary}>¿Buscás un auto? Dejá tu pedido</Link>}
         </div>
         <section style={styles.grid}>
           {items.length ? items.map((item) => <ListingCard key={item.id} item={item} />) : (

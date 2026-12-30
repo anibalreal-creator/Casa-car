@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { supabaseAdmin } from '../../lib/supabaseAdmin';
 import { checkRateLimit } from '../../lib/server/rateLimit';
+import { VEHICLE_REQUEST_TYPE, VEHICLE_REQUEST_SOURCE } from '../../lib/businessVehicleMatches.mjs';
 
 const OWNER_PHONE = '3424073042';
 
@@ -51,6 +52,9 @@ export default async function handler(req, res) {
   }
 
   const body = req.body || {};
+  if (cleanText(body.request_type, 80) === VEHICLE_REQUEST_TYPE || cleanText(body.source, 80) === VEHICLE_REQUEST_SOURCE) {
+    return res.status(400).json({ error: 'Usá el formulario específico de pedido de autos.' });
+  }
   const payload = {
     request_type: cleanText(body.request_type || 'pedido_personalizado', 80),
     category: cleanText(body.category, 80),

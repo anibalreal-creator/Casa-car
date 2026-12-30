@@ -32,6 +32,7 @@ export async function getServerSideProps({ res }) {
 
   addUrl('/', { changefreq: 'daily', priority: '1.0' });
   addUrl('/buscar', { changefreq: 'daily', priority: '0.95' });
+  addUrl('/pedido-auto', { changefreq: 'weekly', priority: '0.85' });
   addUrl('/publicidad', { changefreq: 'weekly', priority: '0.75' });
   addUrl('/empresas', { changefreq: 'weekly', priority: '0.75' });
 
