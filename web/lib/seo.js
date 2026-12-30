@@ -1,7 +1,8 @@
 import { categoryLabel } from './category';
 import { getListingImages, getListingPrimaryImage } from './listingImages';
-import { buildListingSlug, slugify } from './slugify';
+import { buildListingSlug } from './slugify';
 import { getSiteUrl } from './siteUrl';
+import { getListingDetailHref } from './listingRoutes';
 import { getAmenityLabels, getTourismSpecs, isTourismListing } from './tourism';
 
 export function trimText(value = '', max = 160) {
@@ -55,9 +56,8 @@ export function getListingSeoSlug(item = {}) {
 }
 
 export function getListingSeoPath(item = {}) {
-  const category = slugify(categoryLabel(item.category || 'general')) || 'anuncios';
-  const slug = slugify(getListingSeoSlug(item)) || String(item.id || 'anuncio');
-  return `/seo/${category}/${slug}`;
+  // Use the public detail path until the SEO alias is proven reachable in production.
+  return item?.id ? getListingDetailHref(item) : '/';
 }
 
 export function getListingCanonicalUrl(item = {}) {

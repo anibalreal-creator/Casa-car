@@ -151,7 +151,7 @@ export async function getServerSideProps(context) {
   return getListingServerSideProps(context, { id: context.params?.id });
 }
 
-export default function ListingDetail({ initialItem = null }) {
+export default function ListingDetail({ initialItem = null, refreshPublicData = false }) {
   const router = useRouter();
   const { id } = router.query;
   const routeId = id || initialItem?.id;
@@ -174,7 +174,7 @@ export default function ListingDetail({ initialItem = null }) {
     if (!routeId) return;
     let alive = true;
     async function hydrate() {
-      const loaded = initialItem || await fetchJsonCached(`/api/listings?id=${routeId}&_ts=${Date.now()}`, {
+      const loaded = (!refreshPublicData && initialItem) || await fetchJsonCached(`/api/listings?id=${routeId}&_ts=${Date.now()}`, {
         ttlMs: 0,
         fetchOptions: { cache: 'no-store' },
       });
@@ -196,7 +196,7 @@ export default function ListingDetail({ initialItem = null }) {
     loadReviews(routeId).catch(() => setReviewsState({ summary:{ rating_avg:0, reviews_count:0 }, reviews:[] }));
     fetch('/api/listing-view', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: routeId }) });
     return () => { alive = false; };
-  }, [routeId, initialItem]);
+  }, [routeId, initialItem, refreshPublicData]);
 
   async function sendMessage(e) {
     e.preventDefault();

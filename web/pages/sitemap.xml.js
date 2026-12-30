@@ -33,10 +33,7 @@ export async function getServerSideProps({ res }) {
   addUrl('/', { changefreq: 'daily', priority: '1.0' });
   addUrl('/buscar', { changefreq: 'daily', priority: '0.95' });
   addUrl('/publicidad', { changefreq: 'weekly', priority: '0.75' });
-  addUrl('/planes', { changefreq: 'weekly', priority: '0.75' });
   addUrl('/empresas', { changefreq: 'weekly', priority: '0.75' });
-  addUrl('/empresa', { changefreq: 'weekly', priority: '0.7' });
-  addUrl('/panel-empresas', { changefreq: 'weekly', priority: '0.65' });
 
   for (const category of MARKETPLACE_CATEGORIES) {
     addUrl(`/buscar?category=${encodeURIComponent(category.value)}`, {
@@ -61,14 +58,24 @@ export async function getServerSideProps({ res }) {
 
   try {
     const supabase = getSupabaseServer();
-    const { data } = await supabase
-      .from('listings')
-      .select('id, title, updated_at, created_at, seo_slug, category, country, city, status')
-      .eq('status', 'active')
-      .order('updated_at', { ascending: false })
-      .limit(5000);
+    // Paginate the server-verified active public records; don't silently truncate
+    // at the Supabase REST row limit.
+    const data = [];
+    const pageSize = 500;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data: page, error } = await supabase
+        .from('listings')
+        .select('id, title, updated_at, created_at, seo_slug, category, country, city, status')
+        .eq('status', 'active')
+        .order('id', { ascending: true })
+        .range(offset, offset + pageSize - 1);
+      if (error || !Array.isArray(page)) throw new Error('Public sitemap unavailable');
+      data.push(...page);
+      if (page.length < pageSize) break;
+    }
 
-    for (const item of data || []) {
+    for (const item of data) {
+      if (!item.id || item.status !== 'active') continue;
       const lastmod = item.updated_at || item.created_at;
       addUrl(getListingSeoPath(item), { lastmod, changefreq: 'daily', priority: item.seo_slug || item.slug ? '0.9' : '0.82' });
 
@@ -81,7 +88,12 @@ export async function getServerSideProps({ res }) {
       }
     }
   } catch {
-    // A static sitemap is still better than returning an error if Supabase is unavailable.
+    // A temporary failure must not replace the full sitemap with an incomplete 200.
+    res.statusCode = 503;
+    res.setHeader('Retry-After', '300');
+    res.setHeader('Cache-Control', 'no-store');
+    res.end('Sitemap temporalmente no disponible');
+    return { props: {} };
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
